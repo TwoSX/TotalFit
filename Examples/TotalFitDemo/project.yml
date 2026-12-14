@@ -1,0 +1,35 @@
+name: TotalFitDemo
+options:
+  bundleIdPrefix: dev.totalfit
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  TotalFit:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  TotalFitDemo:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    dependencies:
+      - package: TotalFit
+        product: TotalFit
+      - package: TotalFit
+        product: TotalFitUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.totalfit.demo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: TotalFit
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
